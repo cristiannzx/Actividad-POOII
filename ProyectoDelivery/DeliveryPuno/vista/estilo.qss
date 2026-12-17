@@ -1,0 +1,35 @@
+QMainWindow,QDialog,QScrollArea,QWidget#fondo {background:#0b1220;}
+QWidget {color:#f3f6fd;font-size:14px;font-family:"Segoe UI","DejaVu Sans";}
+QLabel,QCheckBox {background:transparent;}
+QFrame#panel {background:#17243a;border:1px solid #253650;border-radius:16px;}
+QFrame#lateral {background:#111d30;border-right:1px solid #24334b;}
+QLabel#titulo {font-size:27px;font-weight:bold;}
+QLabel#marca {font-size:21px;font-weight:bold;color:#ff9c52;}
+QLabel#h {font-size:17px;font-weight:bold;}
+QLabel#gris {color:#a8bad1;font-size:13px;}
+QLabel#menta,QLabel#miTiendaReparto {color:#63e5bc;font-weight:bold;font-size:13px;}
+QLabel#precio {font-size:18px;color:#ffac67;font-weight:bold;}
+QPushButton {background:#253853;border:1px solid #314661;padding:10px 14px;border-radius:9px;font-weight:bold;}
+QPushButton:hover {background:#344e70;}
+QPushButton#primario {background:#ff9a4c;border-color:#ff9a4c;color:#171e2b;}
+QPushButton#primario:hover {background:#ffb678;}
+QPushButton#nav,QPushButton#activo {background:transparent;border:none;text-align:left;padding:14px;color:#b8c8df;}
+QPushButton#nav:hover,QPushButton#activo {background:#253954;color:#ffab66;}
+QPushButton:disabled {background:#263346;color:#8391ab;}
+QLineEdit,QSpinBox,QDoubleSpinBox,QComboBox {background:#0e192c;border:1px solid #354964;border-radius:8px;padding:8px;min-height:20px;selection-background-color:#986037;}
+QLineEdit:focus,QSpinBox:focus,QDoubleSpinBox:focus,QComboBox:focus {border-color:#ff9a4c;}
+QAbstractItemView {background:#17243a;selection-background-color:#334d71;}
+QScrollArea {border:none;}
+QScrollBar:vertical {background:#101b2c;width:10px;}
+QScrollBar::handle:vertical {background:#394e69;border-radius:5px;min-height:30px;}
+QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical {height:0;}
+QLineEdit#gps {font-size:15px;font-weight:bold;color:#f5faff;background:#0b182a;padding:3px 8px;min-height:26px;}
+QLabel#sigla {font-size:36px;font-weight:bold;background:#223d55;color:#80e7c7;border-radius:13px;}
+QPushButton#activo {border-left:3px solid #ff9a4c;}
+QPushButton#suave {background:transparent;color:#ffb2a4;border:1px solid #83525c;}
+QPushButton#suave:hover {background:#412534;}
+QProgressBar {border:0;background:#2c4159;border-radius:4px;max-height:8px;}
+QProgressBar::chunk {border-radius:4px;background:#54dbb1;}
+QSpinBox QLineEdit,QDoubleSpinBox QLineEdit {border:none;padding:0;min-height:0;background:transparent;color:#f3f6fd;}
+QLabel#amarillo {color:#ffd46c;font-size:13px;font-weight:bold;}
+QLabel#naranja {color:#ffab64;font-size:13px;font-weight:bold;}

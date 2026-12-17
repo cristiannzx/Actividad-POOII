@@ -1,0 +1,48 @@
+DeliveryPuno - corrección de registro de mensajeros
+
+Abrir DeliveryPuno.pro en Qt Creator (Qt 6, kit de escritorio).
+Configurar y compilar el proyecto nuevo. No reutilizar el ejecutable anterior.
+En Windows el programa sigue usando C:/SQLite/DeliveryPuno.db.
+Hacer una copia de seguridad de esa base con el programa cerrado. No es necesario borrarla.
+
+Cambios:
+- Avisos específicos para correo y placa duplicados.
+- El botón Eliminar ahora se llama Retirar; no borra el historial.
+- Se puede reactivar desde Ver retirados o desde Nuevo mensajero con la misma
+  placa y correo original, si pertenece al negocio actual y está libre.
+- La reactivación desde el formulario pide confirmación y conserva el ID,
+  nombre, vehículo e historial. Actualiza GPS y contraseña.
+- Si la placa o correo pertenecen a otro registro, se mantienen las restricciones.
+
+Validación: consultas y restricciones SQLite comprobadas en base temporal.
+Se añadieron escenarios de regresión a pruebas/pruebas.cpp. La compilación
+completa de Qt no pudo ejecutarse en el entorno de revisión (Qt no instalado).
+
+SEGUNDA CORRECCIÓN: UNIQUE constraint failed: flota.mensajero
+- Antes, SQLite podía reutilizar un ID borrado de mensajeros que seguía en flota.
+- Ahora el controlador asigna explícitamente un ID nuevo superior a todos los
+  IDs de mensajeros y sus referencias en flota, acceso_reparto, bajas_locales
+  y pedidos. Todo ocurre en la misma transacción BEGIN IMMEDIATE.
+- No se borran filas antiguas ni se reasignan pedidos; las restricciones de
+  correo y placa se mantienen. Las referencias huérfanas preexistentes no se
+  reparan automáticamente, para evitar perder historial.
+- Prueba SQL reproducible (opcional): python pruebas/registro_sqlite.py.
+  Se reprodujo el error original y se verificaron dos altas consecutivas en
+  seis escenarios, con y sin referencias antiguas. No se usó la base real.
+- Se añadió una prueba Qt al final de pruebas/pruebas.cpp (no ejecutada aquí,
+  ya que no se dispone de las bibliotecas Qt).
+
+TERCERA MEJORA: tienda asignada visible para el mensajero
+- En Mi ubicacion, Mis entregas (sin pedidos activos) y Mi cuenta se muestra
+  el negocio asignado, su rubro, direccion y distancia en linea recta desde
+  el ultimo GPS guardado. La consulta utiliza el ID de la sesion y flota activa.
+- El mapa sin pedidos encuadra la tienda (verde) y el mensajero (amarillo).
+  Si coinciden se dibuja un aro amarillo alrededor del marcador de tienda.
+- Con un pedido activo se conserva el mapa de seguimiento anterior.
+- Actualizar ubicacion permanece en Mi ubicacion y vuelve a encuadrar el mapa.
+- Si el mensajero es de flota compartida, se muestra Sin tienda asignada.
+- No requiere migracion de SQLite. Conserva la correccion de altas anterior.
+- Prueba SQL: python pruebas/tienda_sqlite.py (5 escenarios correctos).
+- Prueba anterior de registro SQL: 6 escenarios, 12 altas correctas.
+- Pruebas de interfaz Qt agregadas a pruebas/pruebas.cpp; no ejecutadas aqui
+  por falta del SDK de Qt. Compilar en Qt Creator para validar visualmente.
